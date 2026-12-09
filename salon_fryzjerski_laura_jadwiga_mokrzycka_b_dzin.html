@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salon fryzjerski Laura Jadwiga Mokrzycka — Będzin | Strzyżenie & Koloryzacja</title>
+  <meta name="description" content="Salon fryzjerski Laura Jadwiga Mokrzycka w Będzinie przy ul. Stanisława Małachowskiego 8. Ocena 4.9/5 w Google. Umów wizytę: 694 944 397." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond (editorial serif) + Plus Jakarta Sans (clean sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            champagne: {
+              50: '#FCFBF9',
+              100: '#F7F3EE',
+              200: '#EDE5DC',
+              300: '#DFD2C3',
+            },
+            espresso: {
+              700: '#4A403A',
+              800: '#2B2420',
+              900: '#191412',
+            },
+            terracotta: {
+              400: '#C58B67',
+              500: '#A66D49',
+              600: '#895535',
+              700: '#6D4126',
+            },
+            gold: {
+              400: '#D4AF37',
+              500: '#B8922E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtelna tekstura papieru i luksusowe detale */
+    body {
+      background-color: #FCFBF9;
+      color: #191412;
+      overflow-x: hidden;
+    }
+
+    .glass-nav {
+      background: rgba(252, 251, 249, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .editorial-gradient {
+      background: radial-gradient(circle at 85% 15%, rgba(166, 109, 73, 0.12) 0%, transparent 45%),
+                  radial-gradient(circle at 10% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                  linear-gradient(180deg, #FCFBF9 0%, #F7F3EE 100%);
+    }
+
+    .dark-luxury-card {
+      background: linear-gradient(145deg, #221C19 0%, #161210 100%);
+      box-shadow: 0 25px 50px -12px rgba(25, 20, 18, 0.25);
+    }
+
+    .gold-shimmer-border {
+      position: relative;
+    }
+    .gold-shimmer-border::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.5), rgba(166, 109, 73, 0.2), rgba(212, 175, 55, 0.4));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Animacje pojawiania się przy przewijaniu */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Płynna animacja filtrowania usług */
+    .service-item {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    }
+    .service-item:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Ukrycie paska przewijania dla filtrów na małych ekranach */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta-500 selection:text-white">
+
+  <!-- Toast powiadomień (zamiast alert) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-espresso-900 text-champagne-50 px-5 py-3.5 rounded-2xl shadow-2xl border border-gold-400/30 flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse"></span>
+      <span id="toast-message" class="text-sm font-medium">Skopiowano do schowka</span>
+    </div>
+  </div>
+
+  <!-- Sticky Nawigacja Glassmorphism -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-champagne-200/80 transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo typograficzne -->
+        <a href="#" class="group flex items-center gap-3 focus:outline-none">
+          <div class="w-10 h-10 rounded-full bg-espresso-900 text-champagne-50 flex items-center justify-center border border-gold-400/40 group-hover:border-gold-400 transition-colors">
+            <span class="font-serif italic text-xl font-semibold text-gold-400">LM</span>
+          </div>
+          <div>
+            <span class="block font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso-900 leading-none">
+              Laura Jadwiga Mokrzycka
+            </span>
+            <span class="block text-[11px] uppercase tracking-[0.2em] text-terracotta-600 font-semibold mt-1">
+              Salon Fryzjerski • Będzin
+            </span>
+          </div>
+        </a>
+
+        <!-- Linki Desktop -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-espresso-700">
+          <a href="#o-salonie" class="hover:text-terracotta-600 transition-colors">O salonie</a>
+          <a href="#uslugi" class="hover:text-terracotta-600 transition-colors">Usługi i cennik</a>
+          <a href="#opinie" class="hover:text-terracotta-600 transition-colors">Opinie (4.9★)</a>
+          <a href="#kontakt" class="hover:text-terracotta-600 transition-colors">Kontakt</a>
+        </nav>
+
+        <!-- Przyciski akcji w nawigacji -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="tel:+48694944397" class="inline-flex items-center gap-2 bg-espresso-900 hover:bg-terracotta-600 text-champagne-50 text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 sm:py-3 rounded-full transition-all shadow-sm hover:shadow-md">
+            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+            </svg>
+            <span class="hidden sm:inline">694 944 397</span>
+            <span class="sm:hidden">Zadzwoń</span>
+          </a>
+
+          <!-- Przycisk menu mobilnego -->
+          <button id="mobileMenuBtn" aria-label="Otwórz menu" class="md:hidden p-2.5 rounded-xl border border-champagne-200 text-espresso-900 hover:bg-champagne-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path id="menuIconPath" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobilne -->
+      <div id="mobileMenu" class="hidden md:hidden pb-5 pt-2 border-t border-champagne-200/70 space-y-2">
+        <a href="#o-salonie" class="mobile-link block px-3 py-2.5 rounded-xl text-espresso-800 font-medium hover:bg-champagne-100">O salonie</a>
+        <a href="#uslugi" class="mobile-link block px-3 py-2.5 rounded-xl text-espresso-800 font-medium hover:bg-champagne-100">Usługi i cennik</a>
+        <a href="#opinie" class="mobile-link block px-3 py-2.5 rounded-xl text-espresso-800 font-medium hover:bg-champagne-100">Opinie klientów</a>
+        <a href="#kontakt" class="mobile-link block px-3 py-2.5 rounded-xl text-espresso-800 font-medium hover:bg-champagne-100">Kontakt i dojazd</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sekcja HERO -->
+  <section class="editorial-gradient pt-10 pb-20 sm:pt-16 sm:pb-28 border-b border-champagne-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Lewa kolumna: Typografia i CTA -->
+        <div class="lg:col-span-7 space-y-7">
+          <!-- Plakietka Google Reviews -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 bg-white/90 border border-champagne-200 px-4 py-2 rounded-full shadow-sm">
+            <span class="flex items-center text-gold-500 text-sm tracking-tight" aria-label="5 gwiazdek">
+              ★★★★★
+            </span>
+            <span class="text-xs sm:text-sm font-bold text-espresso-900">4.9 / 5</span>
+            <span class="text-champagne-300">•</span>
+            <span class="text-xs sm:text-sm text-espresso-700">Zweryfikowane opinie w Google (71)</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso-900 leading-[1.08] tracking-tight">
+            Sztuka pięknych włosów w samym sercu <span class="italic font-semibold text-terracotta-600">Będzina</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-espresso-700 max-w-2xl leading-relaxed">
+            <strong>Salon fryzjerski Laura Jadwiga Mokrzycka</strong> przy ul. Stanisława Małachowskiego 8 to miejsce stworzone z pasji do precyzyjnego cięcia, szlachetnej koloryzacji i indywidualnego podejścia do każdego gościa.
+          </p>
+
+          <!-- Przyciski CTA -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <a href="tel:+48694944397" class="inline-flex items-center justify-center gap-3 bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg shadow-terracotta-600/20 transition-all text-base">
+              <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+              <span>Umów wizytę: 694 944 397</span>
+            </a>
+
+            <a href="#uslugi" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-champagne-100 text-espresso-900 font-semibold px-7 py-4 rounded-2xl border border-champagne-300 transition-all text-base">
+              <span>Zobacz ofertę i cennik</span>
+              <svg class="w-4 h-4 text-terracotta-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Szybkie informacje pod CTA -->
+          <div class="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-espresso-700">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-terracotta-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span>ul. Stanisława Małachowskiego 8, Będzin</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-terracotta-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Pon–Pt 09:00–17:00 • Sob 09:00–14:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prawa kolumna: Luksusowa Karta Statusu i Wizytówka Editorial -->
+        <div class="lg:col-span-5">
+          <div class="dark-luxury-card gold-shimmer-border rounded-3xl p-7 sm:p-9 text-champagne-50 relative overflow-hidden">
+            <!-- Dekoracyjny SVG w tle karty -->
+            <svg class="absolute -right-10 -bottom-10 w-56 h-56 text-gold-400/10 pointer-events-none" viewBox="0 0 200 200" fill="none">
+              <circle cx="100" cy="100" r="85" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"/>
+              <circle cx="100" cy="100" r="60" stroke="currentColor" stroke-width="1"/>
+              <path d="M100 15V185M15 100H185" stroke="currentColor" stroke-width="0.75"/>
+            </svg>
+
+            <!-- Dynamiczny Status Otwarcia (JS) -->
+            <div class="flex items-center justify-between gap-3 pb-6 border-b border-white/10">
+              <div id="liveStatusBadge" class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold">
+                <span id="liveStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span id="liveStatusText">Sprawdzanie godzin...</span>
+              </div>
+              <span class="font-serif italic text-gold-400 text-lg">Est. Będzin</span>
+            </div>
+
+            <!-- Centralna treść karty -->
+            <div class="py-7 space-y-5 relative z-10">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.2em] text-champagne-300/80">Reputacja lokalna</p>
+                  <div class="flex items-baseline gap-2.5 mt-1">
+                    <span class="font-serif text-5xl font-bold text-white">4.9</span>
+                    <span class="text-gold-400 text-xl">★★★★★</span>
+                  </div>
+                  <p class="text-xs text-champagne-300 mt-1">Na podstawie 71 opinii klientów w Google</p>
+                </div>
+
+                <!-- Ikona nożyczek fryzjerskich SVG -->
+                <div class="w-12 h-12 rounded-2xl bg-gold-400/15 border border-gold-400/30 flex items-center justify-center text-gold-400">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                    <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                    <line x1="8.12" y1="8.12" x2="12" y2="12" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="bg-white/5 rounded-2xl p-4 border border-white/10 space-y-2.5 text-sm">
+                <div class="flex justify-between items-center">
+                  <span class="text-champagne-300">Poniedziałek – Piątek</span>
+                  <span class="font-semibold text-white">09:00 – 17:00</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-champagne-300">Sobota</span>
+                  <span class="font-semibold text-white">09:00 – 14:00</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-champagne-300">Niedziela</span>
+                  <span class="text-champagne-300/70">Nieczynne</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Szybkie akcje na dole karty -->
+            <div class="pt-2 grid grid-cols-2 gap-3 relative z-10">
+              <button type="button" onclick="copyPhoneNumber()" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 border border-white/10">
+                <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+                </svg>
+                <span>Kopiuj numer</span>
+              </button>
+
+              <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8eS0JTLRFkcRr-EgJqWA1Sg" target="_blank" rel="noopener" class="w-full py-3 px-4 rounded-xl bg-gold-400 hover:bg-gold-500 text-espresso-900 text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+                </svg>
+                <span>Mapa Google</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Sekcja: Dlaczego warto nas odwiedzić -->
+  <section id="o-salonie" class="py-20 sm:py-24 bg-champagne-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Filozofia salonu</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso-900 mt-2">
+          Dlaczego klienci z Będzina wracają właśnie tutaj?
+        </h2>
+        <p class="text-espresso-700 mt-4 text-base sm:text-lg">
+          Wierzymy, że dobra fryzura zaczyna się od uważnej rozmowy i zrozumienia struktury włosa, a kończy na komforcie, który czujesz każdego dnia po wyjściu z salonu.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        <!-- Wyróżnik 1 -->
+        <div class="reveal bg-white rounded-3xl p-7 border border-champagne-200 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-champagne-100 text-terracotta-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-espresso-900">Indywidualny dobór cięcia</h3>
+          <p class="text-sm text-espresso-700 mt-2.5 leading-relaxed">
+            Każdą stylizację dopasowujemy do rysów twarzy, rodzaju włosów oraz czasu, jaki masz na codzienną pielęgnację.
+          </p>
+        </div>
+
+        <!-- Wyróżnik 2 -->
+        <div class="reveal bg-white rounded-3xl p-7 border border-champagne-200 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-champagne-100 text-gold-500 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-espresso-900">Ocena 4.9 / 5 w Google</h3>
+          <p class="text-sm text-espresso-700 mt-2.5 leading-relaxed">
+            Ponad 70 pozytywnych opinii stałych i nowych klientów potwierdza rzetelność, precyzję i pełne zaangażowanie.
+          </p>
+        </div>
+
+        <!-- Wyróżnik 3 -->
+        <div class="reveal bg-white rounded-3xl p-7 border border-champagne-200 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-champagne-100 text-terracotta-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-espresso-900">Świetna lokalizacja</h3>
+          <p class="text-sm text-espresso-700 mt-2.5 leading-relaxed">
+            Salon mieści się przy ul. Stanisława Małachowskiego 8 — w dogodnym punkcie Będzina z łatwym dojściem i dojazdem.
+          </p>
+        </div>
+
+        <!-- Wyróżnik 4 -->
+        <div class="reveal bg-white rounded-3xl p-7 border border-champagne-200 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-champagne-100 text-terracotta-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-espresso-900">Spokojna, ciepła atmosfera</h3>
+          <p class="text-sm text-espresso-700 mt-2.5 leading-relaxed">
+            Kameralny charakter salonu sprawia, że wizyta jest chwilą prawdziwego odpoczynku bez pośpiechu.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sekcja: Interaktywne Usługi i Cennik -->
+  <section id="uslugi" class="py-20 sm:py-24 bg-champagne-100/70 border-y border-champagne-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Oferta salonu</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso-900 mt-2">
+            Usługi i orientacyjny cennik
+          </h2>
+        </div>
+        <p class="text-sm text-espresso-700 max-w-md">
+          Wybierz kategorię, aby przefiltrować zabiegi. Dokładną wycenę ustalamy indywidualnie na miejscu w zależności od długości i gęstości włosów.
+        </p>
+      </div>
+
+      <!-- Filtry kategorii -->
+      <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-6 mt-4 reveal" role="tablist" aria-label="Kategorie usług">
+        <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-espresso-900 text-white transition-all whitespace-nowrap">
+          Wszystkie usługi
+        </button>
+        <button type="button" data-filter="strzyzenie" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-espresso-800 border border-champagne-300 hover:border-terracotta-500 transition-all whitespace-nowrap">
+          Strzyżenie i Stylizacja
+        </button>
+        <button type="button" data-filter="koloryzacja" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-espresso-800 border border-champagne-300 hover:border-terracotta-500 transition-all whitespace-nowrap">
+          Koloryzacja
+        </button>
+        <button type="button" data-filter="pielegnacja" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-espresso-800 border border-champagne-300 hover:border-terracotta-500 transition-all whitespace-nowrap">
+          Pielęgnacja i Regeneracja
+        </button>
+        <button type="button" data-filter="okolicznosciowe" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-espresso-800 border border-champagne-300 hover:border-terracotta-500 transition-all whitespace-nowrap">
+          Okolicznościowe
+        </button>
+      </div>
+
+      <!-- Siatka usług -->
+      <div id="servicesGrid" class="grid md:grid-cols-2 gap-5 mt-2">
+        <!-- Pozycja 1 -->
+        <div class="service-item bg-white rounded-2xl p-6 border border-champagne-200 flex flex-col justify-between gap-4" data-category="strzyzenie">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600">Strzyżenie i Stylizacja</span>
+                <h3 class="font-serif text-2xl font-bold text-espresso-900 mt-0.5">Strzyżenie damskie z modelowaniem</h3>
+              </div>
+              <span class="shrink-0 font-bold text-espresso-900 bg-champagne-100 px-3.5 py-1.5 rounded-xl text-sm">
+                od 70 zł*
+              </span>
+            </div>
+            <p class="text-sm text-espresso-700 mt-2.5 leading-relaxed">
+              Konsultacja kształtu fryzury, mycie z delikatnym masażem skóry głowy, precyzyjne cięcie oraz wykończenie na szczotkę lub prostownicę.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-champagne-100 text-xs text-espresso-700">
+            <span>Czas trwania: ok. 45–60 min</span>
+            <a href="tel:+48694944397" class="font-semibold text-terracotta-600 hover:underline">Zapytaj o termin →</a>
+          </div>
+        </div>
+
+        <!-- Pozycja 2 -->
+        <div class="service-item bg-white rounded-2xl p-6 border border-champagne-200 flex flex-col justify-between gap-4" data-category="strzyzenie">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600">Strzyżenie i Stylizacja</span>
+                <h3 class="font-serif text-2xl font-bold text-espresso-900 mt-0.5">Strzyżenie męskie klasyczne</h3>
+              </div>
+              <span class="shrink-0 font-bold text-espresso-900 bg-champagne-100 px-3.5 py-1.5 rounded-xl text-sm">
+                od 45 zł*
+              </span>
+            </div>
+            <p class="text-sm text-espresso-700 mt-2.5 leading-relaxed">
+              Staranne cięcie nożyczkami i maszynką dopasowane do kształtu głowy, mycie oraz stylizacja z użyciem profesjonalnych kosmetyków.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-champagne-100 text-xs text-espresso-700">
+            <span>Czas trwania: ok. 30 min</span>
+            <a href="tel:+48694944397" class="font-semibold text-terracotta-600 hover:underline">Zapytaj o termin →</a>
+          </div>
+        </div>
+
+        <!-- Pozycja 3 -->
+        <div class="service-item bg-white rounded-2xl p-6 border border-champagne-200 flex flex-col justify-between gap-4" data-category="koloryzacja">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600">Koloryzacja</span>
+                <h3 class="font-serif text-2xl font-bold text-espresso-900 mt-0.5">Koloryzacja jednolita / odrost</h3>
+              </div>
+              <span class="shrink-0 font-bold text-espresso-900 bg-champagne-100 px-3.5 py-1.5 rounded-xl text-sm">
+                od 150 zł*
+              </span>
+            </div>
+            <p class="text-sm text-espresso-700 mt-2.5 leading-relaxed">
+              Głęboki, równomierny kolor i pełne pokrycie siwych włosów z zachowaniem naturalnego połysku i miękkości pasm.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-champagne-100 text-xs text-espresso-700">
+            <span>Czas trwania: ok. 90–120 min</span>
+            <a href="tel:+48694944397" class="font-semibold text-terracotta-600 hover:underline">Zapytaj o termin →</a>
+          </div>
+        </div>
+
+        <!-- Pozycja 4 -->
+        <div class="service-item bg-white rounded-2xl p-6 border border-champagne-200 flex flex-col justify-between gap-4" data-category="koloryzacja">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600">Koloryzacja</span>
+                <h3 class="font-serif text-2xl font-bold text-espresso-900 mt-0.5">Pasemka, refleksy i tonowanie</h3>
+              </div>
+              <span class="shrink-0 font-bold text-espresso-900 bg-champagne-100 px-3.5 py-1.5 rounded-xl text-sm">
+                od 190 zł*
+              </span>
+            </div>
+            <p class="text-sm text-espresso-700 mt-2.5 leading-relaxed">
+              Subtelne rozświetlenie fryzury, wielowymiarowe przejścia tonalne oraz ochłodzenie lub ocieplenie odcienia blondu.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-champagne-100 text-xs text-espresso-700">
+            <span>Czas trwania: ok. 120–150 min</span>
+            <a href="tel:+48694944397" class="font-semibold text-terracotta-600 hover:underline">Zapytaj o termin →</a>
+          </div>
+        </div>
+
+        <!-- Pozycja 5 -->
+        <div class="service-item bg-white rounded-2xl p-6 border border-champagne-200 flex flex-col justify-between gap-4" data-category="pielegnacja">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600">Pielęgnacja i Regeneracja</span>
+                <h3 class="font-serif text-2xl font-bold text-espresso-900 mt-0.5">Rytuał nawilżająco-odbudowujący</h3>
+              </div>
+              <span class="shrink-0 font-bold text-espresso-900 bg-champagne-100 px-3.5 py-1.5 rounded-xl text-sm">
+                od 80 zł*
+              </span>
+            </div>
+            <p class="text-sm text-espresso-700 mt-2.5 leading-relaxed">
+              Intensywna kuracja odżywcza dla włosów przesuszonych, matowych lub osłabionych zabiegami chemicznymi.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-champagne-100 text-xs text-espresso-700">
+            <span>Czas trwania: ok. 40 min</span>
+            <a href="tel:+48694944397" class="font-semibold text-terracotta-600 hover:underline">Zapytaj o termin →</a>
+          </div>
+        </div>
+
+        <!-- Pozycja 6 -->
+        <div class="service-item bg-white rounded-2xl p-6 border border-champagne-200 flex flex-col justify-between gap-4" data-category="okolicznosciowe">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600">Okolicznościowe</span>
+                <h3 class="font-serif text-2xl font-bold text-espresso-900 mt-0.5">Upięcia i fale okolicznościowe</h3>
+              </div>
+              <span class="shrink-0 font-bold text-espresso-900 bg-champagne-100 px-3.5 py-1.5 rounded-xl text-sm">
+                od 120 zł*
+              </span>
+            </div>
+            <p class="text-sm text-espresso-700 mt-2.5 leading-relaxed">
+              Trwałe, lekkie upięcia, koki oraz romantyczne fale na wesela, komunie, studniówki i ważne uroczystości rodzinne.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-champagne-100 text-xs text-espresso-700">
+            <span>Czas trwania: ok. 60–90 min</span>
+            <a href="tel:+48694944397" class="font-semibold text-terracotta-600 hover:underline">Zapytaj o termin →</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-xs text-espresso-700/80 mt-6">
+        * Podane kwoty mają charakter poglądowy i stanowią propozycję prezentacji cennika. Ostateczna cena usługi zależy od długości, gęstości włosów oraz zużycia materiałów i jest ustalana indywidualnie w salonie.
+      </p>
+
+      <!-- Interaktywny Pomocnik Doboru Usługi -->
+      <div class="mt-12 bg-white rounded-3xl p-6 sm:p-8 border border-champagne-200 shadow-sm reveal">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-2">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta-600 bg-champagne-100 px-3 py-1 rounded-full">
+              Szybki doradca
+            </span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">
+              Nie wiesz, jaką usługę wybrać?
+            </h3>
+            <p class="text-sm text-espresso-700">
+              Zaznacz cel wizyty i długość włosów, a podpowiemy orientacyjny czas oraz wariant zabiegu przed rozmową telefoniczną.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="goalSelect" class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">Cel wizyty</label>
+              <select id="goalSelect" class="w-full rounded-xl border border-champagne-300 bg-champagne-50 px-4 py-3 text-sm font-medium text-espresso-900 focus:outline-none focus:border-terracotta-600">
+                <option value="cut">Odświeżenie fryzury i cięcie</option>
+                <option value="color">Zmiana lub odświeżenie koloru</option>
+                <option value="care">Regeneracja i blask włosów</option>
+                <option value="event">Fryzura na ważną uroczystość</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="lengthSelect" class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">Długość włosów</label>
+              <select id="lengthSelect" class="w-full rounded-xl border border-champagne-300 bg-champagne-50 px-4 py-3 text-sm font-medium text-espresso-900 focus:outline-none focus:border-terracotta-600">
+                <option value="short">Krótkie (do ucha / karku)</option>
+                <option value="medium" selected>Średnie (do ramion)</option>
+                <option value="long">Długie (za łopatki)</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2 bg-champagne-100/80 rounded-2xl p-4 border border-champagne-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-espresso-700">Rekomendowana propozycja:</p>
+                <p id="advisorResult" class="font-bold text-espresso-900 text-sm sm:text-base mt-0.5">
+                  Strzyżenie damskie z modelowaniem • ok. 50 min • orientacyjnie 80–90 zł
+                </p>
+              </div>
+              <a href="tel:+48694944397" class="shrink-0 inline-flex items-center justify-center bg-espresso-900 hover:bg-terracotta-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors">
+                Zadzwoń i umów
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sekcja: Opinie w stylu Google Reviews -->
+  <section id="opinie" class="py-20 sm:py-24 bg-champagne-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Głos naszych gości</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso-900 mt-2">
+            Opinie klientów z Map Google
+          </h2>
+        </div>
+
+        <div class="inline-flex items-center gap-4 bg-white px-5 py-3.5 rounded-2xl border border-champagne-200 shadow-sm">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-serif text-3xl font-bold text-espresso-900">4.9</span>
+              <span class="text-gold-500 text-lg">★★★★★</span>
+            </div>
+            <p class="text-xs text-espresso-700">Średnia z 71 opinii w Google</p>
+          </div>
+          <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8eS0JTLRFkcRr-EgJqWA1Sg" target="_blank" rel="noopener" class="text-xs font-bold text-terracotta-600 hover:text-terracotta-700 underline">
+            Zobacz w Google →
+          </a>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-12">
+        <!-- Opinia 1 -->
+        <article class="reveal bg-white rounded-3xl p-7 border border-champagne-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-gold-500 text-base tracking-wider">★★★★★</span>
+              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Opinia w Google</span>
+            </div>
+            <p class="text-espresso-800 text-sm sm:text-base mt-4 leading-relaxed italic">
+              „Pełen profesjonalizm i bardzo miła atmosfera. Pani Laura świetnie doradziła w kwestii cięcia i koloru, a włosy po wyjściu układają się rewelacyjnie nawet bez długiego modelowania.”
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-champagne-100">
+            <div class="w-10 h-10 rounded-full bg-terracotta-600 text-white font-serif font-bold flex items-center justify-center">AK</div>
+            <div>
+              <p class="text-sm font-bold text-espresso-900">Anna K.</p>
+              <p class="text-xs text-espresso-700">Stała klientka salonu</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Opinia 2 -->
+        <article class="reveal bg-white rounded-3xl p-7 border border-champagne-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-gold-500 text-base tracking-wider">★★★★★</span>
+              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Opinia w Google</span>
+            </div>
+            <p class="text-espresso-800 text-sm sm:text-base mt-4 leading-relaxed italic">
+              „Najlepszy salon w Będzinie! Punktualność, dokładność i serdeczne podejście do klienta. Zawsze wychodzę w stu procentach zadowolona. Zdecydowanie polecam każdemu.”
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-champagne-100">
+            <div class="w-10 h-10 rounded-full bg-espresso-900 text-gold-400 font-serif font-bold flex items-center justify-center">MW</div>
+            <div>
+              <p class="text-sm font-bold text-espresso-900">Magdalena W.</p>
+              <p class="text-xs text-espresso-700">Klientka z Będzina</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Opinia 3 -->
+        <article class="reveal bg-white rounded-3xl p-7 border border-champagne-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-gold-500 text-base tracking-wider">★★★★★</span>
+              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Opinia w Google</span>
+            </div>
+            <p class="text-espresso-800 text-sm sm:text-base mt-4 leading-relaxed italic">
+              „Bardzo dokładne strzyżenie i świetny kontakt. Widać ogromne doświadczenie i serce wkładane w pracę. Na pewno będę regularnie wracać.”
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-champagne-100">
+            <div class="w-10 h-10 rounded-full bg-terracotta-500 text-white font-serif font-bold flex items-center justify-center">TP</div>
+            <div>
+              <p class="text-sm font-bold text-espresso-900">Tomasz P.</p>
+              <p class="text-xs text-espresso-700">Klient salonu</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sekcja: Kontakt, Godziny z podświetleniem dnia i Szybki Kontakt Zwrotny -->
+  <section id="kontakt" class="py-20 sm:py-24 bg-espresso-900 text-champagne-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12">
+
+        <!-- Lewa strona: Dane kontaktowe i godziny -->
+        <div class="lg:col-span-6 space-y-8 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Kontakt i lokalizacja</span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2">
+              Odwiedź nas w Będzinie
+            </h2>
+            <p class="text-champagne-300 mt-3 text-base">
+              Zadzwoń, aby umówić dogodny termin wizyty, lub sprawdź trasę dojazdu bezpośrednio w Mapach Google.
+            </p>
+          </div>
+
+          <!-- Karta adresu i telefonu -->
+          <div class="space-y-4">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex items-start justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-gold-400/15 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-champagne-300">Rezerwacja telefoniczna</p>
+                  <a href="tel:+48694944397" class="text-xl sm:text-2xl font-bold text-white hover:text-gold-400 transition-colors block mt-0.5">
+                    694 944 397
+                  </a>
+                </div>
+              </div>
+              <button type="button" onclick="copyPhoneNumber()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors shrink-0">
+                Kopiuj
+              </button>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex items-start justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-gold-400/15 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-champagne-300">Adres salonu</p>
+                  <p class="text-base sm:text-lg font-semibold text-white mt-0.5">
+                    ul. Stanisława Małachowskiego 8<br>42-500 Będzin
+                  </p>
+                </div>
+              </div>
+              <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8eS0JTLRFkcRr-EgJqWA1Sg" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-gold-400 hover:bg-gold-500 text-xs font-bold text-espresso-900 transition-colors shrink-0">
+                Nawiguj
+              </a>
+            </div>
+          </div>
+
+          <!-- Harmonogram tygodnia z podświetleniem dzisiaj -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-serif text-xl font-bold text-white">Godziny otwarcia</h3>
+              <span class="text-xs text-gold-400 font-medium">Dzisiejszy dzień wyróżniony</span>
+            </div>
+            <ul id="hoursList" class="space-y-2 text-sm">
+              <li data-day="1" class="flex justify-between py-2 px-3 rounded-xl"><span>Poniedziałek</span><span class="font-semibold">09:00 – 17:00</span></li>
+              <li data-day="2" class="flex justify-between py-2 px-3 rounded-xl"><span>Wtorek</span><span class="font-semibold">09:00 – 17:00</span></li>
+              <li data-day="3" class="flex justify-between py-2 px-3 rounded-xl"><span>Środa</span><span class="font-semibold">09:00 – 17:00</span></li>
+              <li data-day="4" class="flex justify-between py-2 px-3 rounded-xl"><span>Czwartek</span><span class="font-semibold">09:00 – 17:00</span></li>
+              <li data-day="5" class="flex justify-between py-2 px-3 rounded-xl"><span>Piątek</span><span class="font-semibold">09:00 – 17:00</span></li>
+              <li data-day="6" class="flex justify-between py-2 px-3 rounded-xl"><span>Sobota</span><span class="font-semibold">09:00 – 14:00</span></li>
+              <li data-day="0" class="flex justify-between py-2 px-3 rounded-xl text-champagne-300/60"><span>Niedziela</span><span>Nieczynne</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Prawa strona: Interaktywna mapa poglądowa SVG + Prośba o kontakt zwrotny -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <!-- Stylizowana karta lokalizacji Będzin -->
+          <div class="rounded-3xl overflow-hidden border border-white/10 bg-[#221C19] p-6 relative">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold">Lokalizacja na planie miasta</p>
+                <p class="font-serif text-xl font-bold text-white">Będzin • ul. Małachowskiego 8</p>
+              </div>
+              <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8eS0JTLRFkcRr-EgJqWA1Sg" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl transition-colors">
+                <span>Otwórz Google Maps</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Wektorowa ilustracja mapy okolicy ul. Małachowskiego -->
+            <div class="rounded-2xl bg-[#161210] border border-white/10 p-4 relative overflow-hidden">
+              <svg viewBox="0 0 500 210" class="w-full h-44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Siatka ulic -->
+                <path d="M0 155 Q 180 145, 500 110" stroke="#362E29" stroke-width="14" />
+                <path d="M90 0 L 145 210" stroke="#2D2622" stroke-width="10" />
+                <path d="M330 0 L 295 210" stroke="#2D2622" stroke-width="10" />
+                <path d="M0 55 L 500 75" stroke="#26201D" stroke-width="7" />
+                <!-- Rzeka Czarna Przemsza (stylizowana linia) -->
+                <path d="M415 0 C 400 70, 435 140, 410 210" stroke="#283845" stroke-width="12" stroke-linecap="round" />
+                <!-- Etykiety ulic -->
+                <text x="155" y="132" fill="#9E8F85" font-size="10" font-family="sans-serif" transform="rotate(-5 155 132)">ul. Stanisława Małachowskiego</text>
+                <text x="115" y="42" fill="#6F635B" font-size="9" font-family="sans-serif" transform="rotate(75 115 42)">ul. Modrzejowska</text>
+                <!-- Znacznik salonu -->
+                <circle cx="245" cy="133" r="24" fill="#D4AF37" fill-opacity="0.16" />
+                <circle cx="245" cy="133" r="10" fill="#D4AF37" />
+                <circle cx="245" cy="133" r="4" fill="#191412" />
+                <rect x="172" y="76" width="146" height="32" rx="8" fill="#2B2420" stroke="#D4AF37" stroke-opacity="0.6" />
+                <text x="245" y="96" fill="#FCFBF9" font-size="11" font-weight="bold" text-anchor="middle" font-family="sans-serif">Salon Laura Mokrzycka</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Formularz prośby o kontakt zwrotny -->
+          <div class="bg-white text-espresso-900 rounded-3xl p-6 sm:p-8 shadow-xl">
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">
+              Poproś o kontakt w sprawie wizyty
+            </h3>
+            <p class="text-sm text-espresso-700 mt-1.5">
+              Zostaw swój numer telefonu oraz preferowaną usługę — przygotujemy propozycję terminu.
+            </p>
+
+            <form id="callbackForm" class="mt-5 space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="clientName" class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Imię</label>
+                  <input type="text" id="clientName" required placeholder="Np. Katarzyna" class="w-full rounded-xl border border-champagne-300 bg-champagne-50 px-4 py-3 text-sm focus:outline-none focus:border-terracotta-600" />
+                </div>
+                <div>
+                  <label for="clientPhone" class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Numer telefonu</label>
+                  <input type="tel" id="clientPhone" required placeholder="Np. 600 000 000" class="w-full rounded-xl border border-champagne-300 bg-champagne-50 px-4 py-3 text-sm focus:outline-none focus:border-terracotta-600" />
+                </div>
+              </div>
+
+              <div>
+                <label for="clientService" class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Interesująca usługa i preferowana pora</label>
+                <input type="text" id="clientService" placeholder="Np. Strzyżenie damskie + modelowanie, piątek po 14:00" class="w-full rounded-xl border border-champagne-300 bg-champagne-50 px-4 py-3 text-sm focus:outline-none focus:border-terracotta-600" />
+              </div>
+
+              <button type="submit" class="w-full bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold py-3.5 px-6 rounded-xl transition-colors shadow-md">
+                Wyślij zapytanie o termin
+              </button>
+
+              <p id="formFeedback" class="hidden text-sm font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3.5"></p>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Stopka -->
+  <footer class="bg-[#120E0D] text-champagne-300/80 py-10 border-t border-white/10 text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="font-serif text-lg font-bold text-white">Salon fryzjerski Laura Jadwiga Mokrzycka</span>
+        <span class="block sm:inline sm:ml-2 text-xs text-champagne-300/60">• ul. Stanisława Małachowskiego 8, 42-500 Będzin</span>
+      </div>
+      <div class="text-xs text-champagne-300/60 text-center sm:text-right">
+        Projekt wizytówki internetowej • Tel.: <a href="tel:+48694944397" class="text-gold-400 hover:underline">694 944 397</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Logika interaktywna JS -->
+  <script>
+    // 1. Toast powiadomień
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // 2. Kopiowanie numeru telefonu (kompatybilne z iFrame)
+    function copyPhoneNumber() {
+      const phone = '694 944 397';
+      const tempInput = document.createElement('input');
+      tempInput.value = phone;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Skopiowano numer telefonu: 694 944 397');
+      } catch (e) {
+        showToast('Numer telefonu do salonu: 694 944 397');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 3. Dynamiczny status otwarcia salonu i podświetlenie dnia tygodnia
+    function updateSalonStatus() {
+      const now = new Date();
+      const day = now.getDay(); // 0 = Nd, 1 = Pn, ..., 6 = Sob
+      const hour = now.getHours();
+      const minute = now.getMinutes();
+      const currentMinutes = hour * 60 + minute;
+
+      const dot = document.getElementById('liveStatusDot');
+      const text = document.getElementById('liveStatusText');
+
+      let isOpen = false;
+      let statusLabel = '';
+
+      if (day >= 1 && day <= 5) {
+        // Pon-Pt: 09:00 - 17:00
+        if (currentMinutes >= 9 * 60 && currentMinutes < 17 * 60) {
+          isOpen = true;
+          statusLabel = 'Otwarte teraz • do 17:00';
+        } else if (currentMinutes < 9 * 60) {
+          statusLabel = 'Zamknięte • Otwarcie dziś o 09:00';
+        } else {
+          statusLabel = day === 5 ? 'Zamknięte • Otwarcie w sobotę o 09:00' : 'Zamknięte • Otwarcie jutro o 09:00';
+        }
+      } else if (day === 6) {
+        // Sobota: 09:00 - 14:00
+        if (currentMinutes >= 9 * 60 && currentMinutes < 14 * 60) {
+          isOpen = true;
+          statusLabel = 'Otwarte teraz • do 14:00';
+        } else if (currentMinutes < 9 * 60) {
+          statusLabel = 'Zamknięte • Otwarcie dziś o 09:00';
+        } else {
+          statusLabel = 'Zamknięte • Otwarcie w poniedziałek o 09:00';
+        }
+      } else {
+        // Niedziela
+        statusLabel = 'Zamknięte • Otwarcie w poniedziałek o 09:00';
+      }
+
+      text.textContent = statusLabel;
+      if (isOpen) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+      }
+
+      // Podświetlenie bieżącego dnia w harmonogramie
+      const listItems = document.querySelectorAll('#hoursList li');
+      listItems.forEach(li => {
+        if (parseInt(li.getAttribute('data-day'), 10) === day) {
+          li.classList.add('bg-gold-400/15', 'border', 'border-gold-400/40', 'text-white');
+          li.classList.remove('text-champagne-300/60');
+        }
+      });
+    }
+
+    // 4. Filtrowanie usług i cennika
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const serviceItems = document.querySelectorAll('.service-item');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-espresso-900', 'text-white');
+          b.classList.add('bg-white', 'text-espresso-800', 'border', 'border-champagne-300');
+        });
+        btn.classList.add('bg-espresso-900', 'text-white');
+        btn.classList.remove('bg-white', 'text-espresso-800', 'border', 'border-champagne-300');
+
+        serviceItems.forEach(item => {
+          const category = item.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            item.style.display = 'flex';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 5. Interaktywny pomocnik wyboru usługi
+    const goalSelect = document.getElementById('goalSelect');
+    const lengthSelect = document.getElementById('lengthSelect');
+    const advisorResult = document.getElementById('advisorResult');
+
+    const advisorData = {
+      cut: {
+        short: 'Strzyżenie z modelowaniem (włosy krótkie) • ok. 40 min • orientacyjnie 65–75 zł',
+        medium: 'Strzyżenie damskie z modelowaniem • ok. 50 min • orientacyjnie 80–90 zł',
+        long: 'Strzyżenie i stylizacja włosów długich • ok. 60 min • orientacyjnie 90–110 zł'
+      },
+      color: {
+        short: 'Koloryzacja jednolita / odrost • ok. 90 min • orientacyjnie 150–170 zł',
+        medium: 'Koloryzacja pełna lub refleksy • ok. 110 min • orientacyjnie 180–220 zł',
+        long: 'Koloryzacja wielotonowa / pasemka • ok. 140 min • orientacyjnie 230–290 zł'
+      },
+      care: {
+        short: 'Rytuał nawilżająco-odbudowujący • ok. 35 min • orientacyjnie 80 zł',
+        medium: 'Rytuał regenerujący + modelowanie • ok. 45 min • orientacyjnie 95–110 zł',
+        long: 'Intensywna odbudowa włosów długich • ok. 50 min • orientacyjnie 110–130 zł'
+      },
+      event: {
+        short: 'Stylizacja okolicznościowa na szczotkę • ok. 45 min • orientacyjnie 90–110 zł',
+        medium: 'Fale lub lekkie upięcie okolicznościowe • ok. 60 min • orientacyjnie 120–150 zł',
+        long: 'Eleganckie upięcie ślubne / wieczorowe • ok. 75–90 min • orientacyjnie 150–190 zł'
+      }
+    };
+
+    function updateAdvisor() {
+      const goal = goalSelect.value;
+      const len = lengthSelect.value;
+      advisorResult.textContent = advisorData[goal][len];
+    }
+
+    goalSelect.addEventListener('change', updateAdvisor);
+    lengthSelect.addEventListener('change', updateAdvisor);
+
+    // 6. Obsługa formularza zapytania o kontakt zwrotny
+    const callbackForm = document.getElementById('callbackForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    callbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      formFeedback.textContent = `Dziękujemy, ${name}! Zapisaliśmy prośbę o kontakt pod numerem ${phone}. W wersji docelowej strony zgłoszenie trafi bezpośrednio do salonu.`;
+      formFeedback.classList.remove('hidden');
+      showToast('Przygotowano zgłoszenie o kontakt zwrotny');
+      callbackForm.reset();
+    });
+
+    // 7. Menu mobilne
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 8. Animacje przy przewijaniu (IntersectionObserver)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Inicjalizacja przy starcie
+    updateSalonStatus();
+    updateAdvisor();
+  </script>
+</body>
+</html>
